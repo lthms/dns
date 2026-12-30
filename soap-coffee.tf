@@ -78,3 +78,17 @@ resource "ovh_domain_name_servers" "soap_coffee" {
     }
   }
 }
+
+resource "google_dns_record_set" "ns_cozy_weasel_soap_coffee" {
+  name         = "cozy-weasel.${google_dns_managed_zone.soap_coffee.dns_name}"
+  managed_zone = google_dns_managed_zone.soap_coffee.name
+  type         = "NS"
+  ttl          = 3600
+
+  rrdatas = [
+    "ns-cloud-a1.googledomains.com.",
+    "ns-cloud-a2.googledomains.com.",
+    "ns-cloud-a3.googledomains.com.",
+    "ns-cloud-a4.googledomains.com.",
+  ]
+}
